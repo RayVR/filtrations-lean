@@ -1,0 +1,14 @@
+name = "filtrations"
+keywords = ["math"]
+defaultTargets = ["Filtrations"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.19.0"
+
+[[lean_lib]]
+name = "Filtrations"

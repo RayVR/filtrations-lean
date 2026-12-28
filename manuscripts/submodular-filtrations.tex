@@ -1,0 +1,488 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1.11in]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\N}{\mathcal N}
+\newcommand{\cat}{\mathrm{CAT}(0)}
+\newcommand{\ind}[1]{\mathbf{1}_{#1}}
+\newcommand{\given}{\mid}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\hpair}[2]{\mathsf B(#1,#2)}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ds}{\,ds}
+\newcommand{\da}{\,da}
+\newcommand{\db}{\,db}
+\newcommand{\dt}{\,dt}
+\newcommand{\du}{\,du}
+\newcommand{\midgap}{\mathcal E}
+\newcommand{\tension}{\tau}
+\allowdisplaybreaks
+\title{A metric on submodular filtrations\\[3pt]
+\large When does a pair of observations have a midpoint?}
+\author{}
+\date{Research draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+The dimension of an intersection gives a scalar product on flags of subspaces.
+For a submodular rank, the expression $h(X)+h(Y)-h(X\vee Y)$ can exceed the rank of the intersection.
+The resulting formula still gives a metric on flags.
+An integral identity expresses the triangle inequality as a sum of nonnegative defects.
+The metric admits all midpoints precisely when the rank is modular.
+For two observations, a midpoint exists precisely when a common deterministic variable makes them conditionally independent.
+The missing interpolation fractions form a finite union of open intervals.
+Every such union of $k\ge1$ intervals occurs for partitions of $8k$ equally likely outcomes.
+\end{abstract}
+
+\section{The question}
+
+Consider the lattice of partitions of a finite probability space.
+Use the order in which $Y\leq X$ means that $X$ determines $Y$.
+The join is joint observation, and the meet is the finest common deterministic observation.
+For two fair bits related by symmetric noise of probability $0<\epsilon<1/2$, the meet is trivial.
+Yet the mutual information is positive.
+Which of these two measures of overlap should enter a distance between filtrations?
+
+For subspaces with the dimension function the two answers agree.
+Cornut constructed a complete $\cat$ space from filtrations of a modular lattice with an exact rank~\cite{cornut}.
+In that case two filtrations admit common coordinates.
+This paper uses the expression in terms of joins.
+It gives a metric even when common coordinates fail.
+It also identifies the precise cost of an intermediate point in that metric.
+
+A midpoint must itself be a chain of observations on the given sample space.
+Even for two flags with one level each, a midpoint can fail to exist.
+
+\section{A distance from joins}
+
+Let $L$ be a finite lattice with least element $0$.
+Let $h\colon L\to\R$ be strictly increasing, with $h(0)=0$ and
+\[
+ h(X)+h(Y)\ \geq\ h(X\vee Y)+h(X\wedge Y).
+\]
+Write $XY$ for $X\vee Y$. Use the following notation, also for ranks other than entropy.
+\begin{align*}
+ h(X\given Y)&=h(XY)-h(Y),\\
+ I(X;Y)&=h(X)+h(Y)-h(XY),\\
+ I(X;Y\given T)&=h(XT)+h(YT)-h(XYT)-h(T).
+\end{align*}
+All three quantities are nonnegative. For the last one, use $XT\wedge YT\geq T$.
+
+A filtration $A$ is a decreasing step function $a\mapsto A_a$ on $(0,\infty)$ with values in $L$.
+It has finite support in the sense that $A_a=0$ for all sufficiently large $a$.
+Identify functions that agree almost everywhere. Write $\F_+(L)$ for the resulting set.
+For $X\in L$ write $\ind X$ for the filtration equal to $X$ on $(0,1]$ and zero elsewhere.
+Define
+\begin{align}
+ \hpair A B &=\int_0^\infty\!\int_0^\infty I(A_a;B_b)\da\db,
+ &\N(A)&=\hpair A A=2\int_0^\infty a h(A_a)\da, \label{eq:pair}\\
+ \rho(A,B)^2&=\N(A)+\N(B)-2\hpair A B. \label{eq:rho}
+\end{align}
+All integrals in this paper reduce to finite sums for fixed flags.
+The identity for $\N$ follows from comparability within a chain.
+In particular,
+\[
+ \rho(\ind X,\ind Y)^2=h(X\given Y)+h(Y\given X).
+\]
+For entropy this is the variation of information~\cite{meila}.
+
+\begin{theorem}\label{thm:metric}
+The function $\rho$ is a metric on $\F_+(L)$.
+For $0<\lambda<1$, put $\mu=1-\lambda$ and $s=\lambda a+\mu b$.
+The exact excess
+\[
+ D_\lambda(A,B;C)=
+ \lambda\rho(A,C)^2+\mu\rho(B,C)^2-\lambda\mu\rho(A,B)^2
+\]
+satisfies
+\begin{align}
+ D_\lambda(A,B;C)
+ ={}&2\lambda\mu\int_{a,b>0}
+ \bigl\{I(A_a;B_b\given C_s)+h(C_s\given A_aB_b)\bigr\}\da\db \notag\\
+ &+2\lambda\int_{a>0}\int_0^{\lambda a} h(A_a\given C_t)\dt\da
+ +2\mu\int_{b>0}\int_0^{\mu b} h(B_b\given C_t)\dt\db.
+ \label{eq:slack}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+The first integrand equals
+\[
+ h(C_s)-I(A_a;C_s)-I(B_b;C_s)+I(A_a;B_b).
+\]
+After multiplication by $2\lambda\mu$, the integral of the first term is $\N(C)$.
+Indeed, the substitution $u=\lambda a$, $v=\mu b$ gives $2\int_{u,v>0} h(C_{u+v})\,du\,dv$.
+For the term with $A$ the same substitution in $b$ gives
+\[
+ 2\lambda\mu\int_{a,b>0}I(A_a;C_s)\da\db
+ =2\lambda\hpair A C-
+ 2\lambda\int_{a>0}\int_0^{\lambda a} I(A_a;C_t)\dt\da.
+\]
+The correction and the second line of \eqref{eq:slack} give $\lambda^2\N(A)$ on this side.
+The other side gives $\mu^2\N(B)$. Expansion of the three squares proves the identity.
+
+First take $B=A$ to see that $\rho(A,C)^2\geq0$.
+If this number vanishes, the second line gives $A_a\leq C_t$ for almost every $0<t<\lambda a$.
+Take a countable sequence $\lambda\uparrow 1$ and use the step functions away from their jumps.
+Then $A_a\leq C_a$ almost everywhere. Symmetry gives equality.
+Finally, \eqref{eq:slack} gives
+\[
+ \rho(A,B)^2\leq
+ \frac{\rho(A,C)^2}{\mu}+\frac{\rho(B,C)^2}{\lambda}.
+\]
+The infimum over $\lambda$ is $(\rho(A,C)+\rho(B,C))^2$.
+\end{proof}
+\subsection{The table for two flags}
+
+List the nonzero values in increasing order as $A_1<\cdots<A_k$, with successive upper endpoints
+$a_1>\cdots>a_k>0$. Thus $A_i$ occurs on $(a_{i+1},a_i]$, with $a_{k+1}=0$.
+Use the same convention for $B$. In a list, $A_0=B_0=0$.
+Append the common top $A_kB_l$ at weight zero to both lists.
+With these indices put
+\[
+ m_{ij}=I(A_i;B_j\given A_{i-1}B_{j-1}).
+\]
+Expansion shows that $m_{ij}$ is the mixed first difference of $I(A_i;B_j)$.
+Its row and column sums are the increments of $h$ on the two lists.
+Summation by parts gives
+\begin{equation}\label{eq:table}
+ \hpair A B=\sum_{ij}m_{ij}a_i b_j,\qquad
+ \rho(A,B)^2=\sum_{ij}m_{ij}(a_i-b_j)^2.
+\end{equation}
+The appended row and column are essential in the second formula.
+The table depends on the pair. A common table for three flags need not exist.
+For example, let the three observations be two independent fair bits and their sum modulo two.
+Each pair has zero mutual information. All three together have entropy $2\log 2$.
+Three disjoint sets of mass $\log 2$ cannot fit into that total.
+
+\section{The exact obstruction to midpoints}
+
+\begin{theorem}\label{thm:midpoint}
+The filtrations $\ind X,\ind Y$ have a midpoint in $\F_+(L)$ if and only if
+\begin{equation}\label{eq:modpair}
+ h(X\wedge Y)=I(X;Y).
+\end{equation}
+The midpoint is unique when it exists. Its value is $XY$ on $(0,1/2]$,
+$X\wedge Y$ on $(1/2,1]$, and zero thereafter.
+\end{theorem}
+
+\begin{proof}
+For any candidate $C$, write $T=C_s$, $Z=XY$ and $i=I(X;Y)$.
+Direct expansion gives
+\begin{equation}\label{eq:excess}
+ D_{1/2}(\ind X,\ind Y;C)=\int_0^\infty g_s(C_s)\ds,
+\end{equation}
+where the following three expressions apply on consecutive intervals.
+\begin{align*}
+ 0<s<\tfrac12:\quad
+ g_s(T)&=(1-2s)h(Z\given T)+2s h(T\given Z)+I(X;Y\given T),\\
+ \tfrac12<s<1:\quad
+ g_s(T)&=(2s-1)\bigl\{I(T;X\given Y)+I(T;Y\given X)\bigr\}\\
+ &\quad +(2-2s)I(X;Y\given T)+2s h(T\given Z),\\
+ s>1:\quad
+ g_s(T)&=2s h(T).
+\end{align*}
+Below $1$, the variable part of the expanded expression is $2s h(T)-I(X;T)-I(Y;T)$.
+Subtract $(2s-1)h(Z)-i$ from it below $1/2$ and $(2s-2)i$ between $1/2$ and $1$.
+The two subtracted terms integrate to $-h(Z)/4-3i/4$ in total.
+This cancels the constant $(h(X)+h(Y))/2-\rho(\ind X,\ind Y)^2/4$.
+
+Every term in the three formulas is nonnegative.
+Equality in \eqref{eq:excess} is equivalent to the midpoint property by the triangle inequality.
+On the first interval, equality forces $T=Z$.
+On the second it forces $T\leq X,Y$ and $I(X;Y\given T)=0$.
+Hence $h(T)=i$. Submodularity gives $h(X\wedge Y)\leq i$, so $T=X\wedge Y$.
+The converse follows by substitution.
+\end{proof}
+
+\begin{corollary}\label{cor:modular}
+The following conditions are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item Every pair of one-level flags has a midpoint.
+\item The function $h$ is a valuation, that is, equality holds in every submodular inequality.
+\item The space $(\F_+(L),\rho)$ is geodesic.
+\item The space $(\F_+(L),\rho)$ is complete and $\cat$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:midpoint} gives the equivalence of (i) and (ii).
+A strictly increasing valuation makes $L$ modular.
+Indeed, for $X\leq Z$ the comparable elements $X\vee(Y\wedge Z)$ and $(X\vee Y)\wedge Z$ have equal rank.
+Under (ii), formula~\eqref{eq:table} is the usual distance in a common apartment.
+Cornut's Propositions 6 and 7~\cite{cornut} give (iv) for the full space of real filtrations.
+The nonnegative weights define a convex subset, since interpolation in each common apartment preserves nonnegativity.
+This subset is closed, since $L$ is finite and each chain gives a closed Euclidean cone.
+Now (iv) implies (iii), and (iii) implies (i).
+\end{proof}
+
+For a partition lattice, discard atoms of probability zero. Strict increase then holds.
+Condition~\eqref{eq:modpair} says that the common component of G\'acs and K\"orner~\cite{gk} accounts for all the mutual information.
+Equivalently, conditional on that component, the observations are independent.
+The noisy bits in Section~1 have no midpoint even if the sample space admits auxiliary randomness.
+Any common deterministic observation must remain constant on the connected support graph.
+
+\section{Which fractions occur?}\label{sec:fractions}
+
+Write $uA$ for the filtration with $(uA)_s=A_{s/u}$ when $u>0$.
+For $0<u<1$ put $v=1-u$.
+Call $u$ admissible for $(A,B)$ if some $C$ satisfies
+\begin{equation}\label{eq:between}
+ \rho(A,C)=v\rho(A,B),\qquad \rho(B,C)=u\rho(A,B).
+\end{equation}
+Thus a large $u$ puts $C$ close to $A$. Include the endpoints by convention.
+Admissibility at one interior fraction gives surprisingly little control over other fractions.
+
+\begin{theorem}\label{thm:spectrum}
+For flags on a finite lattice, the admissible fractions form a finite union of closed intervals that contains $0$ and $1$.
+Singletons count as intervals.
+Every such set occurs, even for partitions of a finite uniform probability space.
+At each admissible fraction, the point $C$ is unique.
+\end{theorem}
+
+\subsection{The only candidate}
+
+In this subsection replace $A,B$ by the scaled flags $uA,vB$ and retain the letters $A,B$.
+Use the representative that takes the value from the left at each jump.
+By \eqref{eq:slack}, condition~\eqref{eq:between} before the change of scale is equivalent to the following conditions for all $a,b>0$:
+\begin{equation}\label{eq:splits}
+ I(A_a;B_b\given C_{a+b})=0,\quad C_{a+b}\le A_aB_b,\quad
+ A_{a+b}\le C_b,\quad B_{a+b}\le C_a .
+\end{equation}
+Indeed, the excess vanishes precisely at the indicated distances by the triangle inequality.
+A failure at positive thresholds persists on a rectangle just below those thresholds.
+
+\begin{lemma}\label{lem:diagonal}
+Any solution of \eqref{eq:splits} satisfies
+\begin{equation}\label{eq:diag}
+ C_s=\bigwedge_{0<a<s}(A_a B_{s-a}) \qquad (s>0).
+\end{equation}
+For an arbitrary bounded lattice the conclusion means that $C_s$ is the greatest lower bound.
+\end{lemma}
+
+\begin{proof}
+An elementary consequence of submodularity is useful.
+If $X'\le X$ and $I(X;Y\given T)=0$, then
+\[
+ (XT)\wedge(X'Y)\le X'T .
+\]
+In fact $(XT)\wedge(X'YT)$ contains $X'T$. Its rank is at most
+$h(XT)+h(X'YT)-h(XYT)\le h(X'T)$ by the two conditional information inequalities.
+
+Fix $s>0$ and a lower bound $D$ for all the joins in \eqref{eq:diag}.
+Choose $0<2\delta<s$ so that $C_{s-2\delta}=C_{s-\delta}=C_s$.
+For $0<a<s$, induction in steps of $\delta$ gives $D\le A_a C_s$.
+If $a\le\delta$, then $B_{s-a}\le C_{s-2\delta}$ by \eqref{eq:splits}.
+Otherwise apply the elementary consequence with $X=A_{a-\delta}$, $X'=A_a$, $Y=B_{s-a}$ and $T=C_s$.
+Independence holds on the diagonal of sum $s-\delta$.
+The induction hypothesis and $D\le A_a B_{s-a}$ give the two required bounds.
+Finally $A_{s-\delta}\le C_{s-2\delta}$, so $a=s-\delta$ gives $D\le C_s$.
+The reverse bound follows from \eqref{eq:splits}.
+\end{proof}
+
+For $X\in L$ let $e_A(X)$ be the infimum of the positive $a$ with $A_a\le X$.
+Then $A_a\le X$ precisely when $e_A(X)<a$, for $a>0$.
+Equation~\eqref{eq:diag} becomes a finite expression
+\begin{equation}\label{eq:cutoff}
+ C_s=\bigwedge\{X\in L: e_A(X)+e_B(X)<s\}.
+\end{equation}
+Indeed, such an $X$ dominates some join on the diagonal, and conversely.
+This defines a flag with the correct convention at jumps.
+It contains both $A_s$ and $B_s$. Thus only the first test in \eqref{eq:splits} remains.
+
+\subsection{A finite test}
+
+Return to the original $A,B$. For a nonzero value $X$ of $A$, let $w_A(X)$ be its last threshold.
+The interval for $X$ is $(e_A(X),w_A(X)]$.
+Use the analogous notation for $Y$ in $B$.
+A failed independence test has $X,Y\ne0$.
+For fixed $X,Y$ and $D\subseteq L$, set
+\[
+ l=ue_A(X)+ve_B(Y),\quad r=uw_A(X)+vw_B(Y),\quad
+ q(T)=ue_A(T)+ve_B(T).
+\]
+The two levels occur together on a diagonal $s$ with $\{T:q(T)<s\}=D$ precisely when
+\begin{equation}\label{eq:strict}
+ \max\bigl(\{l\}\cup q(D)\bigr)<\min\bigl(\{r\}\cup q(L\setminus D)\bigr).
+\end{equation}
+The two half-open intervals add to $(l,r]$ and the minimum on the right can serve as $s$.
+If $I(X;Y\given\bigwedge D)>0$, this excludes exactly the fractions in \eqref{eq:strict} for this triple.
+Every comparison in \eqref{eq:strict} is a strict affine inequality in $u$.
+The excluded set is a finite union of relatively open intervals. This proves the first assertion of Theorem~\ref{thm:spectrum}.
+
+\subsection{One forbidden interval}
+
+Use bits as entropy units for this example.
+Let $S,R,W$ be independent fair bits and put
+\[
+ X=(S,W),\qquad Y=(R,W+SR)
+\]
+with arithmetic in $\mathbb F_2$. The bipartite support graph of $X,Y$ is an eight-cycle.
+Consequently $X\wedge Y=0$ although $I(X;Y)=1$.
+Put $Z=XY$ and $T=SR$ where juxtaposition now denotes joint observation.
+Then
+\[
+ h(S)=h(R)=1,\quad h(X)=h(Y)=h(T)=2,\quad
+ h(XR)=h(YS)=h(Z)=3 .
+\]
+In particular $I(S;Y)=I(X;R)=0$.
+
+Fix $0\le a<b\le1$. Give $A$ the value $X$ to height $r=1-a$, then $S$ to height $d=r+1-b$.
+Give $B$ the value $Y$ to height $q=b$, then $R$ to height $e=q+a$.
+Put $D=ud$, $E=ve$, and $m=ur+vq$.
+The inequalities $m>D$ and $m>E$ hold together exactly when $a<u<b$.
+In that case \eqref{eq:diag} forces $C_m\le X,Y$.
+Indeed, one term in the meet has first threshold greater than $D$, and another has second threshold greater than $E$.
+Thus $C_m=0$. The split $(ur,vq)$ requires $I(X;Y)=0$, a contradiction.
+
+If $m\le\max(D,E)$, the following table gives $C$.
+Each entry specifies the value and the end of its interval. Intervals of zero length contribute nothing.
+\[
+\begin{array}{c|ccc}
+\text{order}&\text{first}&\text{second}&\text{third}\\\hline
+m\le E\le D &(Z,m)&(T,E)&(S,D)\\
+E\le m\le D &(Z,E)&(X,m)&(S,D)\\
+m\le D\le E &(Z,m)&(T,D)&(R,E)\\
+D\le m\le E &(Z,D)&(Y,m)&(R,E)
+\end{array}
+\]
+On each row, direct substitution gives
+\begin{align*}
+ \N(C)&=D^2+E^2+m^2,&
+ \hpair A C&=dD+rm,& \hpair B C&=eE+qm,\\
+ \N(A)&=d^2+r^2,& \N(B)&=e^2+q^2,& \hpair A B&=rq.
+\end{align*}
+For example, in the second row $I(X;Z),I(X;X),I(X;S)$ are $2,2,1$.
+The corresponding overlaps with $S$ are $1,1,1$. Hence $\hpair A C=r(D+m)+(d-r)D$.
+The distances in \eqref{eq:between} follow from the Euclidean vectors $(d,0,r)$, $(0,e,q)$ and $(D,E,m)$.
+
+\subsection{Independent products}
+
+Take one independent copy of the construction for each forbidden interval.
+Observe all coordinates jointly at each threshold.
+The join of product partitions acts coordinate by coordinate.
+The meet of any nonempty family of product partitions also acts coordinate by coordinate.
+One inclusion follows by projection. For the converse, connect two outcomes by changing one coordinate at a time.
+Every step in one coordinate lifts to a step for the corresponding product partition, since all unchanged coordinates are equivalent to themselves.
+Thus the unique candidate from \eqref{eq:diag} is a product even if arbitrary partitions are allowed.
+Conditional mutual information adds across the independent coordinates.
+The first test of \eqref{eq:splits} holds precisely when each coordinate passes it.
+This proves Theorem~\ref{thm:spectrum}.
+
+\subsection{A linear bound on the number of outcomes}
+
+For $k\ge1$ excluded intervals one can use $8k$ equally likely outcomes.
+Take a disjoint union of the eight-outcome samples. On both sides, reveal the block label up to height two.
+Within each block, retain the original flags. All their heights are at most two.
+For $s\le2$, every join on the diagonal reveals the label, since $2u+2v=2$.
+Its restriction to each block is the original join there, even when one side has already vanished.
+The meet also reveals the label, and its restriction to a block is the meet for that block.
+For $s>2$ a join can be trivial on both sides. Hence the candidate vanishes above two.
+If both sides reveal the label, the conditional mutual information in \eqref{eq:splits} is the average of the block values.
+If either side is trivial, all tests at that pair of thresholds vanish.
+This proves the bound without any restriction on the intermediate partition.
+
+\section{Comparison along the admissible fractions}\label{sec:comparison}
+
+The set of admissible fractions can be disconnected.
+Nevertheless, its unique intermediate points have the same mutual distances as points of a Euclidean segment.
+
+\begin{theorem}\label{thm:cn}
+Suppose that $C$ satisfies \eqref{eq:between}. Every flag $T$ satisfies
+\[
+ \rho(C,T)^2\le u\rho(A,T)^2+v\rho(B,T)^2-uv\rho(A,B)^2.
+\]
+In particular, for two admissible fractions $u,w$, their points satisfy
+$\rho(C_u,C_w)=|u-w|\rho(A,B)$.
+\end{theorem}
+
+The proof uses a bound on the integrated rank $V_h(A)=\int_0^\infty h(A_a)\da$.
+The subscript distinguishes ranks on the same lattice.
+
+\begin{lemma}\label{lem:volume}
+If $C_{a+b}\le A_a B_b$ for all $a,b>0$, then $V_h(C)\le V_h(A)+V_h(B)$.
+Equality holds if \eqref{eq:splits} holds.
+\end{lemma}
+\begin{proof}
+For $a\ge0$ and $X\in L$ define
+\[
+ P(a,X)=\int_{b>0}\bigl(I(X;C_{a+b})-I(X;B_b)\bigr)\db,\qquad p(a)=P(a,A_a).
+\]
+For $0\le a<t$,
+\begin{equation}\label{eq:envelope}
+ p(a)-p(t)\le P(a,A_a)-P(t,A_a)=\int_a^t I(A_a;C_s)\ds\le (t-a)h(A_a).
+\end{equation}
+To see the first inequality, $A_t\le A_a$ and $C_{t+b}\le A_t B_b$ imply
+$I(A_a;C_{t+b}\given A_t)\le I(A_a;B_b\given A_t)$.
+This says $P(t,A_a)\le p(t)$.
+
+Under \eqref{eq:splits} there is a reverse estimate
+\[
+ p(a)-p(t)\ge P(a,A_t)-P(t,A_t)=\int_a^t I(A_t;C_s)\ds=(t-a)h(A_t).
+\]
+For $a>0$ the identity $I(A_a;B_b\given C_{a+b})=0$ implies
+$I(A_a;B_b\given A_t)\le I(A_a;C_{a+b}\given A_t)$ by the chain rule.
+At $a=0$, use $B_b\le C_b$ and $A_0=\top$.
+The last equality uses $A_t\le C_s$ for $s<t$.
+
+Sum over a uniform mesh of width $\delta$ beyond the support of $A$.
+The endpoint values are $p(0)=V_h(C)-V_h(B)$ and $p(t)=0$ for large $t$.
+The two sums for the decreasing function $h(A_s)$ differ by at most $\delta h(\top)$.
+Letting $\delta$ tend to zero proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cn}]
+Apply Lemma~\ref{lem:volume} to the scaled flags $uA,vB$ and $C$.
+For fixed $Z\in L$ the function
+$h'(X)=h(X)+h(XZ)-h(Z)=2h(X)-I(X;Z)$ is another strictly increasing submodular rank.
+The join bound is independent of the choice of rank.
+Subtract its inequality for $h'$ from twice the equality for $h$ to get
+\[
+ \int I(C_s;Z)\ds\ge u\int I(A_s;Z)\ds+v\int I(B_s;Z)\ds .
+\]
+Set $Z=T_t$ and integrate in $t$. This gives
+$\hpair C T\ge u\hpair A T+v\hpair B T$.
+
+It remains to compute $\N(C)$.
+The excess $D_u(A,B;rC)$ is nonnegative for $r>0$ and vanishes at $r=1$.
+It is a quadratic in $r$ with leading coefficient $\N(C)$ and constant term
+$u^2\N(A)+v^2\N(B)+2uv\hpair A B$.
+These coefficients agree at a double root of one, including the identically zero case.
+Expand the squares to get the claimed inequality.
+For $T=C_w$ the right side reduces to $(u-w)^2\rho(A,B)^2$.
+The reverse triangle inequality gives the opposite bound.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{cornut}
+C.~Cornut.
+\href{https://doi.org/10.5802/cml.49}{On Harder--Narasimhan filtrations and their compatibility with tensor products}.
+\emph{Confluentes Mathematici} \textbf{10} (2018), no.~2, 3--49.
+See also \href{https://arxiv.org/abs/1703.08047}{arXiv:1703.08047}, Propositions 6 and 7.
+
+\bibitem{gk}
+P.~G\'acs and J.~K\"orner.
+\href{https://cs-web.bu.edu/faculty/gacs/papers/commoninf.pdf}{Common information is far less than mutual information}.
+\emph{Problems of Control and Information Theory} \textbf{2} (1973), 149--162.
+
+\bibitem{meila}
+M.~Meil\u{a}.
+\href{https://doi.org/10.1016/j.jmva.2006.11.013}{Comparing clusterings---an information based distance}.
+\emph{Journal of Multivariate Analysis} \textbf{98} (2007), no.~5, 873--895.
+\end{thebibliography}
+\end{document}

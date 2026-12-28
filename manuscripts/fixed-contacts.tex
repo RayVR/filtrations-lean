@@ -1,0 +1,144 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=30mm,top=26mm,bottom=27mm,headheight=14pt,headsep=10mm,footskip=12mm]{geometry}
+\usepackage{amsmath}
+\usepackage{newpxtext,newpxmath}
+\renewcommand{\sfdefault}{qhv}
+\usepackage{inconsolata,graphicx,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{182F45}
+\definecolor{accent}{HTML}{006761}
+\definecolor{muted}{HTML}{455F72}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,
+  pdftitle={What fixed prime contacts miss},pdfauthor={}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.39em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{muted}\small\sffamily Arithmetic of rational sequences}
+\fancyhead[R]{\color{muted}\small\sffamily Fixed tests and global sums}
+\fancyfoot[L]{\color{muted}\footnotesize\sffamily Worked example \quad\textbar\quad 27 December 2026}
+\fancyfoot[R]{\color{ink}\small\sffamily\thepage\enspace/\enspace 2}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\parttitle}[1]{\par\addvspace{8pt}{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\mainhead}[1]{{\fontsize{20}{23}\selectfont\color{ink}\bfseries #1\par}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\test}{C_{p,r}}
+\newcommand{\target}{\mathcal U}
+\raggedbottom
+\begin{document}
+\mainhead{What fixed prime contacts miss}
+Can local contact orders determine whether a rational sequence has height \(o(n^2)\)?
+For each fixed prime and each fixed test point, retain the entire sequence of orders up to eventual equality.
+Even with all depths and the real limit, the answer is no.
+
+\parttitle{Two sequences}
+Put \(b=n!\) and take any integer \(m\ge 0\). Define
+\[
+  k=b(1+bm),\qquad
+  T_b(m)=1+\frac{k}{1+bk}=\frac{N}{D},\qquad
+  N=1+(b+1)k,\quad D=1+bk.
+\]
+The identity \((b+1)D-bN=1\) shows that this fraction is reduced. Compare
+\[
+   \boxed{\quad t_n=T_{n!}(0),\qquad u_n=T_{n!}\bigl(2^{n^2}\bigr).\quad}
+\]
+Both tend to \(1\) over the reals since \(0<T_b(m)-1<1/b\).
+Write \(h(N/D)=\log\max(|N|,D)\) for the logarithmic height in lowest terms.
+Here \(h=\log N\). Since \(\max(1,m)\le N\le 5b^3\max(1,m)\) and
+\(\log(n!)\le n\log n\) for \(n\ge1\),
+\[
+  \lim_{n\to\infty}\frac{h(t_n)}{n^2}=0,\qquad
+  \lim_{n\to\infty}\frac{h(u_n)}{n^2}=\log 2 .
+\]
+
+\parttitle{Why every fixed test eventually agrees}
+Use coprime integral coordinates for \(q=[c:d]\in\PP^1(\Q)\). At prime \(p\) and depth \(r\ge1\), set
+\[
+  \test([N:D],q)=\min\{r,\ord_p(Nd-Dc)\},\qquad\ord_p(0)=+\infty.
+\]
+For \(q=1\), the determinant is \(\pm k\). Once \(n\ge p\), its order is
+\(\ord_p(n!)\) for every \(m\), since \(1+bm\) is a unit at \(p\).
+For \(q\ne 1\), write
+\[
+  Nd-Dc=(d-c)+k\bigl(b(d-c)+d\bigr).
+\]
+Once \(n\ge p|d-c|\), the product \(p(d-c)\) divides \(b\).
+The second term then has strictly larger order than the first.
+Consequently
+\[
+  n\ge p\max(1,|d-c|)\quad\Longrightarrow\quad
+  \test(t_n,q)=\test(u_n,q)\quad\text{for every } r\ge 1.
+\]
+The depth can depend on \(n\). The cutoff depends on \(p,q\).
+Agreement of these orders gives no equality of the two fractions in \(\Q_p\).
+
+\parttitle{The two fractions at \(n=2\)}
+The two fractions are \(7/5\) and \(199/133\). The table shows which of \(0,1,\infty\) each fraction meets modulo each prime. A dot means none.
+\par\smallskip
+\includegraphics[width=\linewidth]{manuscripts/contact-table.pdf}
+\par\smallskip
+Both meet \(1\) at \(2\). Only the second meets \(1\) at \(11\), since \(199-133=66\).
+\newpage
+\mainhead{The missing contribution}
+For every \(n\), choose a prime divisor \(p\) of \(1+n!\,2^{n^2}\).
+Such a prime must exceed \(n\). It divides the determinant against \(1\) for \(u_n\) and leaves the determinant for \(t_n\) a unit. Hence
+\[
+  \forall n\quad\exists p>n\qquad
+  C_{p,1}(u_n,1)=1,\qquad C_{p,1}(t_n,1)=0.
+\]
+This explains why the cutoff on the previous page must depend on the prime.
+
+\parttitle{Add the contributions before the limit}
+For a reduced fraction \(x=N/D\ne1\), define the full contact order with \(1\) by
+\(e_p(x)=\ord_p(N-D)\). Unique factorization gives
+\[
+    S(x)=\sum_p e_p(x)\log p=\log|N-D|.
+\]
+For the two sequences, the excess at \(p\) is exactly
+\(\ord_p(1+n!\,2^{n^2})\). Each fixed prime eventually contributes zero. Yet
+\[
+  \boxed{\quad \frac{S(u_n)-S(t_n)}{n^2}
+  =\frac{\log(1+n!\,2^{n^2})}{n^2}\ \longrightarrow\ \log 2 .\quad}
+\]
+The logarithm lies between \(n^2\log 2\) and \(n^2\log 2+\log(2n!)\).
+Thus one fixed test point suffices to recover the full height difference at this scale for this pair.
+The prime sum uses all orders. The existence of a separating prime alone gives no such estimate.
+
+\parttitle{The differential consequence}
+Fix a nonprincipal ultrafilter \(\target\) on the positive integers.
+Identify sequences that agree on a set in \(\target\).
+Let \(F\) be the field of rational germs with height \(O_{\target}(n^2)\), and
+\(E\) the subfield with height \(o_{\target}(n^2)\).
+The usual height bounds for sums, products and inverses give the field operations.
+
+The germ \(t\) belongs to \(E\). The germ \(u\) is transcendental over \(E\).
+For a polynomial relation, discard powers of \(X\) and clear the denominators of the coefficients at each index.
+The nonzero leading and constant terms then have logarithmic size \(o_{\target}(n^2)\).
+The rational root theorem would force \(h(u_n)=o_{\target}(n^2)\).
+Extend \(u\) to a transcendence basis of \(F/E\).
+Assign derivative \(1\) to \(u\) and \(0\) to the other basis elements.
+Separability gives a unique extension to \(F\). Thus an \(E\)-derivation satisfies
+\[
+     \partial t=0,\qquad \partial u=1 .
+\]
+The derivation acts on germs. It does not differentiate individual rational numbers or the index \(n\).
+
+\parttitle{Scope and sources}
+{\small
+The example rules out a test for vanishing of all relative derivatives based solely on the eventual orders for each fixed pair \((p,q)\).
+The proof uses no \(abc\) inequality.
+
+The Lean proof is in \texttt{adelic/Example.lean}. The field and small height subfield come from the public
+\href{https://github.com/lsernau/abc-lean/blob/main/src/Lib/Field/Hyperrat.lean}{\texttt{Hyperrat}} and
+\href{https://github.com/lsernau/abc-lean/blob/main/src/Lib/Valuation/AbsoluteValue/Hyperrat.lean}{\texttt{smallHeightField}} formalizations.
+For related rescaled ultraproducts, see I.~Ben Yaacov, P.~Destic, E.~Hrushovski and M.~Szachniewicz,
+\href{https://arxiv.org/abs/2409.04570}{\emph{Globally valued fields: foundations}}, \S11.
+}
+\end{document}
